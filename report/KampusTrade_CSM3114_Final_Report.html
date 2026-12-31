@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSM3114 Final Project Report - KampusTrade (S76229)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 2.54cm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+    }
+
+    .document {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 20mm 25.4mm;
+      background: #ffffff;
+    }
+
+    @media print {
+      .document {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Headings: plain black Times New Roman, zero decorative fills or accent colors */
+    h1 {
+      font-size: 15pt;
+      font-weight: bold;
+      margin: 0 0 12pt 0;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 16pt 0 6pt 0;
+      color: #000000;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin: 12pt 0 4pt 0;
+      color: #000000;
+    }
+
+    p {
+      margin: 0 0 10pt 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4pt 0 10pt 0;
+      padding-left: 20pt;
+    }
+
+    li {
+      margin-bottom: 4pt;
+      text-align: justify;
+    }
+
+    /* Simple outline-only tables with zero fill color */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10pt 0 12pt 0;
+      background: #ffffff;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+
+    th, td {
+      border: 1px solid #000000;
+      padding: 6pt 8pt;
+      text-align: left;
+      vertical-align: top;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    th {
+      font-weight: bold;
+    }
+
+    .table-caption {
+      font-size: 11pt;
+      font-style: italic;
+      text-align: center;
+      margin: 4pt 0 12pt 0;
+    }
+
+    .figure-box {
+      border: 1px solid #000000;
+      padding: 10pt;
+      margin: 10pt 0 4pt 0;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .figure-caption {
+      font-size: 11pt;
+      font-style: italic;
+      text-align: center;
+      margin: 4pt 0 14pt 0;
+    }
+
+    /* Cover Page */
+    .cover {
+      text-align: center;
+      padding-top: 8pt;
+    }
+
+    .logo-slot {
+      width: 185px;
+      height: 135px;
+      margin: 0 auto 18pt auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      width: 185px;
+      height: 120px;
+      border: 1px dashed #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+      text-align: center;
+      padding: 8pt;
+    }
+
+    .cover-uni {
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0 0 4pt 0;
+      text-align: center;
+    }
+
+    .cover-course {
+      font-size: 12pt;
+      font-weight: bold;
+      margin: 14pt 0 4pt 0;
+      text-align: center;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      margin: 0 0 24pt 0;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-size: 16pt;
+      font-weight: bold;
+      margin: 12pt auto 26pt auto;
+      max-width: 90%;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .cover-meta {
+      width: 88%;
+      margin: 24pt auto 0 auto;
+    }
+
+    .cover-meta td {
+      font-size: 12pt;
+      padding: 7pt 10pt;
+    }
+
+    /* Table of Contents */
+    .toc-table td {
+      border: none;
+      border-bottom: 1px dotted #000000;
+      padding: 4pt 2pt;
+      font-size: 12pt;
+    }
+
+    .toc-table tr.toc-section td {
+      font-weight: bold;
+      padding-top: 8pt;
+    }
+
+    .toc-page {
+      text-align: right;
+      width: 56pt;
+      white-space: nowrap;
+    }
+
+    /* 2-Screenshots-Per-Page Grid */
+    .screenshot-pair {
+      display: block;
+      margin-top: 6pt;
+    }
+
+    .screenshot-item {
+      border: 1px solid #000000;
+      padding: 10pt;
+      margin-bottom: 14pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .screenshot-row {
+      display: flex;
+      gap: 14pt;
+      align-items: flex-start;
+    }
+
+    .screenshot-frame {
+      width: 145px;
+      min-width: 145px;
+      height: 255px;
+      border: 1px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6pt;
+      font-size: 10pt;
+      overflow: hidden;
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .screenshot-desc {
+      flex: 1;
+    }
+
+    .screenshot-desc h3 {
+      margin-top: 0;
+      margin-bottom: 4pt;
+    }
+
+    .screenshot-desc p {
+      margin-bottom: 6pt;
+      font-size: 11.5pt;
+    }
+
+    /* APA 7th Hanging Indent */
+    .apa-ref {
+      padding-left: 36pt;
+      text-indent: -36pt;
+      margin-bottom: 10pt;
+      text-align: left;
+    }
+
+    .code-inline {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10.5pt;
+    }
+
+    .num {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="document">
+
+  <!-- ========================================================= -->
+  <!-- COVER PAGE (PAGE 1)                                       -->
+  <!-- ========================================================= -->
+  <section class="cover">
+    <div class="logo-slot">
+      <img
+        src="umt_logo.png"
+        alt="Universiti Malaysia Terengganu Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="logo-fallback" style="display:none;">
+        Insert Official UMT Logo Here<br>(umt_logo.png)
+      </div>
+    </div>
+
+    <p class="cover-uni">Fakulti Sains Komputer dan Matematik (FSKM)</p>
+    <p class="cover-uni">Universiti Malaysia Terengganu</p>
+
+    <p class="cover-course">CSM3114 Framework Based Mobile Application Development</p>
+    <p class="cover-subtitle">Final Assessment: Individual Project Report (Part A: Technical &amp; Part B: Business)</p>
+
+    <div class="cover-title">
+      KampusTrade: A Mobile Application for Community Listing and Trading Marketplace Supporting SDG 8
+    </div>
+
+    <p style="text-align:center; margin-bottom: 18pt;">
+      SDG Theme: SDG 8 (Decent Work and Economic Growth)<br>
+      Framework: Flutter (Dart), Provider State Management, Firebase Authentication &amp; Cloud Firestore
+    </p>
+
+    <table class="cover-meta">
+      <tbody>
+        <tr>
+          <td style="width: 38%;"><strong>Student Name</strong></td>
+          <td>Muhammad Zikry Zuhairi Bin Shahrizal</td>
+        </tr>
+        <tr>
+          <td><strong>Matric Number</strong></td>
+          <td>S76229</td>
+        </tr>
+        <tr>
+          <td><strong>Programme</strong></td>
+          <td>Bachelor of Computer Science (Mobile Computing) with Honours</td>
+        </tr>
+        <tr>
+          <td><strong>Course Code &amp; Name</strong></td>
+          <td>CSM3114 Framework Based Mobile Application Development</td>
+        </tr>
+        <tr>
+          <td><strong>Lecturer</strong></td>
+          <td>Dr Amir Idzham Bin Iberahim</td>
+        </tr>
+        <tr>
+          <td><strong>YouTube Demo Link</strong></td>
+          <td>[Insert 1-5 Minute YouTube Demo URL]</td>
+        </tr>
+        <tr>
+          <td><strong>Submission Date</strong></td>
+          <td>December 2026 (Week 14)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TABLE OF CONTENTS (PAGE 2)                                -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>Table of Contents</h1>
+
+    <table class="toc-table">
+      <tbody>
+        <tr class="toc-section">
+          <td>Executive Summary</td>
+          <td class="toc-page">iii</td>
+        </tr>
+        <tr class="toc-section">
+          <td>PART A: TECHNICAL REPORT</td>
+          <td class="toc-page">1</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">1. Introduction</td>
+          <td class="toc-page">1</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">1.1 Problem Statement and Target Users</td>
+          <td class="toc-page">1</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">1.2 Project Objectives</td>
+          <td class="toc-page">1</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">1.3 Alignment with UN SDG 8</td>
+          <td class="toc-page">2</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">2. Framework and Technology Analysis</td>
+          <td class="toc-page">3</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">2.1 Flutter Architecture and Framework Comparison</td>
+          <td class="toc-page">3</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">2.2 Packages Used</td>
+          <td class="toc-page">3</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">2.3 State Management (Provider) and Firebase Backend</td>
+          <td class="toc-page">4</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">3. System Design</td>
+          <td class="toc-page">5</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">3.1 Use Case Diagram</td>
+          <td class="toc-page">5</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">3.2 Widget Tree and Navigation Flow</td>
+          <td class="toc-page">6</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">3.3 Cloud Firestore Data Model and Security Rules</td>
+          <td class="toc-page">7</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">4. Implementation</td>
+          <td class="toc-page">9</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">4.1 Key Flutter Widgets and Features Adopted</td>
+          <td class="toc-page">9</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">4.2 Application Interface with Explanation (2 Screenshots per Page)</td>
+          <td class="toc-page">10</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">5. Testing</td>
+          <td class="toc-page">16</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">5.1 Automated Widget and Unit Test Results</td>
+          <td class="toc-page">16</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">5.2 Functional and Security Test Cases</td>
+          <td class="toc-page">16</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">6. Conclusion</td>
+          <td class="toc-page">18</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">6.1 Summary, Limitations and Future Work</td>
+          <td class="toc-page">18</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">6.2 Reflection on AI Tool Use</td>
+          <td class="toc-page">18</td>
+        </tr>
+        <tr class="toc-section">
+          <td>PART B: BUSINESS REPORT</td>
+          <td class="toc-page">19</td>
+        </tr>
+        <tr>
+          <td style="padding-left:14pt;">7. Business Opportunity Analysis and Sustainability</td>
+          <td class="toc-page">19</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">7.1 Business Opportunities</td>
+          <td class="toc-page">19</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">7.2 Market and Competitor Analysis</td>
+          <td class="toc-page">19</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">7.3 Value Proposition and Business Model</td>
+          <td class="toc-page">20</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">7.4 Opportunity Evaluation and Prioritisation</td>
+          <td class="toc-page">20</td>
+        </tr>
+        <tr>
+          <td style="padding-left:28pt;">7.5 Commercialisation and Sustainability Plan</td>
+          <td class="toc-page">21</td>
+        </tr>
+        <tr class="toc-section">
+          <td>References</td>
+          <td class="toc-page">22</td>
+        </tr>
+        <tr class="toc-section">
+          <td>Appendix: AI Use Log and Signed AI Use Declaration</td>
+          <td class="toc-page">23</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:10.5pt; margin-top:16pt;">
+      <em>Note: Update right-hand page numbers after inserting final screenshots and exporting to PDF in Microsoft Word or browser Print to PDF.</em>
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- EXECUTIVE SUMMARY (1 PAGE)                                -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>Executive Summary</h1>
+
+    <p>
+      University students face rising living and academic costs while holding underused items such as textbooks, electronics, and room equipment, as well as practical skills including peer tutoring, laptop repair, design, and campus runner services. At Universiti Malaysia Terengganu (UMT), most peer-to-peer campus buying and selling takes place inside informal WhatsApp and Telegram groups where listings disappear under chat messages, prices and availability are hard to verify, and students face upfront-deposit scams from unverified accounts.
+    </p>
+
+    <p>
+      KampusTrade is a Flutter mobile and responsive web application built to give campus communities a structured, zero-commission marketplace for both physical goods and student micro-services. The project supports United Nations Sustainable Development Goal 8 (Decent Work and Economic Growth), specifically Target 8.3, by lowering the barrier for student micro-entrepreneurship without interfering with lecture schedules (United Nations, 2015).
+    </p>
+
+    <p>
+      The final release (Version 4.1) contains 14 interconnected screens written in Dart with Flutter Material 3, Provider state management across six <span class="code-inline">ChangeNotifier</span> classes, Firebase Authentication, and Cloud Firestore across seven collections. Core features include multi-category goods and services feeds, real-time keyword search and sorting, full listing CRUD with camera or gallery photo compression, listing-linked real-time chat, structured price offers, and live personal earnings tracking.
+    </p>
+
+    <p>
+      To address campus fraud directly, KampusTrade enforces Malaysian university <span class="code-inline">.edu.my</span> email validation and Matric ID checks on new registrations, Firebase email verification gating before posting or chatting, a two-party 4-digit Safe-Zone Meetup Handover PIN before marking a trade sold, an on-device Chat Scam Shield that flags deposit requests and external links, community scam reporting with automatic hiding after three distinct reports, user blocking, and mutual 1 to 5 star verified trade ratings.
+    </p>
+
+    <p>
+      From a business standpoint, KampusTrade uses a freemium model that keeps standard student listings free and charges RM5 per 7 days for optional Featured Ad placement on the Home feed using DuitNow QR and receipt logging. Part A documents the technical architecture, design diagrams, implementation, and testing outcomes, while Part B evaluates three business opportunities and outlines a phased campus rollout plan.
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PART A: TECHNICAL REPORT                                  -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>Part A: Technical Report</h1>
+
+    <h2>1. Introduction</h2>
+
+    <h3>1.1 Problem Statement and Target Users</h3>
+    <p>
+      Students on Malaysian university campuses frequently buy and sell secondhand study materials, gadgets, and dorm items, or offer paid services such as programming help and printing runs. Without a dedicated campus application, students rely on general group chats and public classifieds. This creates three practical problems. First, posts in WhatsApp or Telegram groups are buried within hours, leaving buyers unable to filter by category, price, or current availability. Second, public marketplaces such as Facebook Marketplace and Carousell mix students with external accounts, creating off-campus delivery costs and exposure to fake deposit scams. Third, informal chats provide no formal offer tracking, no proof of completed handover, and no way for sellers to promote urgent end-of-semester items inside campus.
+    </p>
+    <p>
+      KampusTrade serves two groups. Primary users are undergraduate and postgraduate students who want to buy affordable pre-loved items, sell unused belongings, or book peer services at safe campus meetup zones such as the Library Safe-Zone (PSNZ), Kompleks Siswa (KKS), FSKM Foyer, Campus Cafe, and Kolej Kediaman lobbies. Secondary users are student micro-entrepreneurs and small campus sellers who want targeted visibility through low-cost weekly featured listings.
+    </p>
+
+    <h3>1.2 Project Objectives</h3>
+    <ol>
+      <li>To evaluate cross-platform mobile development frameworks and justify choosing Flutter with Provider and Firebase for a real-time campus marketplace.</li>
+      <li>To design and build a working Flutter application with at least 10 interconnected screens covering goods, services, in-app chat, price offers, anti-scam verification, and weekly featured ads.</li>
+      <li>To implement validated forms for every user input, dynamic <span class="code-inline">ListView</span> and <span class="code-inline">GridView</span> feeds, Firebase Authentication, and Cloud Firestore CRUD operations backed by security rules.</li>
+      <li>To verify system reliability through automated unit and widget tests alongside functional end-to-end test cases, and to evaluate a sustainable zero-commission business model under SDG 8.</li>
+    </ol>
+
+    <h3>1.3 Alignment with UN SDG 8</h3>
+    <p>
+      United Nations Sustainable Development Goal 8 promotes sustained, inclusive economic growth and productive work, with Target 8.3 calling for policies and tools that support entrepreneurship and micro-enterprise growth (United Nations, 2015). KampusTrade translates Target 8.3 into campus practice by removing sales commissions on student listings, allowing students to monetize both physical goods and flexible skill sessions around class hours, and tracking each user's total earnings and completed trades on their profile dashboard. Keeping transactions inside verified campus meetup zones also retains spending within the student economy.
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: FRAMEWORK & TECHNOLOGY ANALYSIS (MAX 2 PAGES)  -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h2>2. Framework and Technology Analysis</h2>
+
+    <h3>2.1 Flutter Architecture and Framework Comparison</h3>
+    <p>
+      Flutter compiles Dart code ahead of time (AOT) into native ARM machine code on Android and iOS, and compiles to JavaScript or WebAssembly for browsers (Flutter, 2026). Rather than translating widgets into platform OEM controls through a runtime bridge, Flutter renders every Material 3 widget directly using its Impeller and Skia graphics engine. This keeps dense marketplace interfaces, such as two-column product grids, custom floating navigation bars, and modal bottom sheets, consistent across Android devices and web browsers (Napoli, 2019).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Criterion</th>
+          <th style="width:27%;">Flutter (Selected)</th>
+          <th style="width:27%;">React Native</th>
+          <th style="width:26%;">Native Android (Kotlin)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Language</td>
+          <td>Dart (sound null-safe, AOT compiled)</td>
+          <td>JavaScript or TypeScript</td>
+          <td>Kotlin</td>
+        </tr>
+        <tr>
+          <td>Target Platforms</td>
+          <td>Android, iOS, and Web from one codebase</td>
+          <td>Android and iOS (web needs extra adapter)</td>
+          <td>Android only</td>
+        </tr>
+        <tr>
+          <td>UI Rendering</td>
+          <td>Direct Impeller/Skia rendering with built-in Material 3</td>
+          <td>Maps to native OEM components via JSI bridge</td>
+          <td>Jetpack Compose or XML Views</td>
+        </tr>
+        <tr>
+          <td>State Management</td>
+          <td>Official Provider package (<span class="code-inline">ChangeNotifier</span>)</td>
+          <td>Redux, Zustand, or Context API</td>
+          <td>ViewModel with StateFlow</td>
+        </tr>
+        <tr>
+          <td>Firebase Support</td>
+          <td>Official FlutterFire SDK with Dart streams</td>
+          <td>Community React Native Firebase package</td>
+          <td>Official Firebase Android SDK</td>
+        </tr>
+        <tr>
+          <td>Build Velocity</td>
+          <td>Stateful Hot Reload and complete widget library</td>
+          <td>Fast Refresh; depends on third-party UI kits</td>
+          <td>Moderate; single platform</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 1: Comparison of Flutter against React Native and Native Android (adapted from Wu, 2018; Flutter, 2026)</p>
+
+    <p>
+      I selected Flutter over React Native and Native Android because university students own both Android phones and iPhones, and testing a responsive desktop web view alongside the Android APK required a single codebase. Flutter's built-in Material 3 components reduced third-party UI package dependencies and prevented rendering differences across Android versions (Wu, 2018).
+    </p>
+
+    <h3>2.2 Packages Used</h3>
+    <p>
+      KampusTrade keeps its dependency list minimal in <span class="code-inline">pubspec.yaml</span> so builds remain predictable and maintainable. Table 2 lists every package installed in the project and its exact role.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Package</th>
+          <th style="width:14%;">Version</th>
+          <th style="width:60%;">Purpose in KampusTrade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="code-inline">provider</span></td>
+          <td>^6.1.2</td>
+          <td>Application state management via <span class="code-inline">MultiProvider</span> and six <span class="code-inline">ChangeNotifier</span> providers.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">firebase_core</span></td>
+          <td>^3.6.0</td>
+          <td>Initializes Firebase for Android (<span class="code-inline">google-services.json</span>) and Flutter Web.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">firebase_auth</span></td>
+          <td>^5.3.1</td>
+          <td>Student registration, login, session persistence, password reset, and email verification.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">cloud_firestore</span></td>
+          <td>^5.4.4</td>
+          <td>Real-time NoSQL streams, CRUD operations, and atomic write batches across seven collections.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">image_picker</span></td>
+          <td>^1.2.4</td>
+          <td>Camera and gallery photo capture for listing images, avatars, and DuitNow payment receipts.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">shared_preferences</span></td>
+          <td>^2.5.6</td>
+          <td>Persists user Light/Dark theme mode and push notification toggles locally.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">flutter_local_notifications</span></td>
+          <td>^18.0.1</td>
+          <td>Delivers native Android heads-up status-bar notifications for live chat messages and price offers.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">intl</span></td>
+          <td>^0.19.0</td>
+          <td>Formats listing dates, offer timestamps, and chat message times.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">uuid</span></td>
+          <td>^4.5.1</td>
+          <td>Generates unique identifiers where client-side IDs are needed.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">cupertino_icons</span></td>
+          <td>^1.0.8</td>
+          <td>Standard iOS-compatible icon assets bundled with Flutter.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 2: Flutter Packages Declared in pubspec.yaml</p>
+
+    <h3>2.3 State Management (Provider) and Firebase Backend</h3>
+    <p>
+      Provider was chosen over BLoC and Riverpod because it integrates directly with Flutter's <span class="code-inline">InheritedWidget</span> tree with minimal boilerplate, keeps business logic separate from UI widgets, and matches the course architecture. In <span class="code-inline">main.dart</span>, <span class="code-inline">MultiProvider</span> exposes six focused providers: <span class="code-inline">AuthProvider</span> (session, profile, email verification, bookmarks, and blocked users), <span class="code-inline">ListingProvider</span> (marketplace streams, CRUD, status updates, and DuitNow QR ad boosts), <span class="code-inline">OfferProvider</span> (offer lifecycle and 4-digit PIN handover), <span class="code-inline">ChatProvider</span> (chat room lookup, messages, and unread badges), <span class="code-inline">SafetyProvider</span> (scam reports and mutual trade reviews), and <span class="code-inline">ThemeProvider</span> (persisted Light/Dark mode).
+    </p>
+    <p>
+      Firebase Authentication and Cloud Firestore were chosen over a custom REST server because a peer-to-peer marketplace depends on real-time streams for live chat, instant offer alerts, and immediate listing status updates (Firebase, 2026). Storing compressed listing photos, profile avatars, and boost receipts as base64 Data URIs (capped at 450 KB raw / 700 KB encoded in Firestore rules) allows the entire application to run on Firebase's free Spark plan without requiring paid Cloud Storage billing.
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: SYSTEM DESIGN                                  -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h2>3. System Design</h2>
+
+    <h3>3.1 Use Case Diagram</h3>
+    <p>
+      KampusTrade supports two primary student roles within a single verified account: Student Buyer and Student Seller. Any verified campus user can both purchase items and publish listings. Firebase Authentication verifies identity and email status, while Cloud Firestore persists marketplace data and enforces document-level access rules.
+    </p>
+
+    <div class="figure-box avoid-break">
+      <svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="11">
+        <!-- System Boundary -->
+        <rect x="145" y="12" width="390" height="306" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <text x="340" y="30" text-anchor="middle" font-weight="bold" font-size="12">KampusTrade System</text>
+
+        <!-- Actor Left: Student Buyer -->
+        <circle cx="58" cy="115" r="14" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <line x1="58" y1="129" x2="58" y2="172" stroke="#000000" stroke-width="1.2"/>
+        <line x1="36" y1="145" x2="80" y2="145" stroke="#000000" stroke-width="1.2"/>
+        <line x1="58" y1="172" x2="40" y2="200" stroke="#000000" stroke-width="1.2"/>
+        <line x1="58" y1="172" x2="76" y2="200" stroke="#000000" stroke-width="1.2"/>
+        <text x="58" y="218" text-anchor="middle" font-weight="bold">Student Buyer</text>
+
+        <!-- Actor Right: Student Seller -->
+        <circle cx="622" cy="115" r="14" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <line x1="622" y1="129" x2="622" y2="172" stroke="#000000" stroke-width="1.2"/>
+        <line x1="600" y1="145" x2="644" y2="145" stroke="#000000" stroke-width="1.2"/>
+        <line x1="622" y1="172" x2="604" y2="200" stroke="#000000" stroke-width="1.2"/>
+        <line x1="622" y1="172" x2="640" y2="200" stroke="#000000" stroke-width="1.2"/>
+        <text x="622" y="218" text-anchor="middle" font-weight="bold">Student Seller</text>
+
+        <!-- Use Case Ovals -->
+        <ellipse cx="340" cy="58" rx="135" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="340" y="62" text-anchor="middle">Register (.edu.my), Verify Email &amp; Login</text>
+
+        <ellipse cx="265" cy="102" rx="102" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="265" y="106" text-anchor="middle">Browse, Search &amp; Save Items</text>
+
+        <ellipse cx="425" cy="102" rx="95" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="425" y="106" text-anchor="middle">Create, Edit &amp; Delete Listings</text>
+
+        <ellipse cx="265" cy="148" rx="102" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="265" y="152" text-anchor="middle">Submit &amp; Withdraw Price Offer</text>
+
+        <ellipse cx="425" cy="148" rx="95" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="425" y="152" text-anchor="middle">Accept Offer &amp; Verify 4-Digit PIN</text>
+
+        <ellipse cx="340" cy="194" rx="135" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="340" y="198" text-anchor="middle">Real-Time Chat (with Scam Shield)</text>
+
+        <ellipse cx="265" cy="240" rx="102" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="265" y="244" text-anchor="middle">Report Scam &amp; Block User</text>
+
+        <ellipse cx="425" cy="240" rx="95" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="425" y="244" text-anchor="middle">Boost Ad (RM5 DuitNow QR)</text>
+
+        <ellipse cx="340" cy="286" rx="135" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <text x="340" y="290" text-anchor="middle">Rate Completed Trade &amp; View Impact</text>
+
+        <!-- Lines Buyer -> Use Cases -->
+        <line x1="80" y1="138" x2="205" y2="58" stroke="#000000" stroke-width="0.9"/>
+        <line x1="80" y1="142" x2="163" y2="102" stroke="#000000" stroke-width="0.9"/>
+        <line x1="80" y1="148" x2="163" y2="148" stroke="#000000" stroke-width="0.9"/>
+        <line x1="80" y1="154" x2="205" y2="194" stroke="#000000" stroke-width="0.9"/>
+        <line x1="80" y1="160" x2="163" y2="240" stroke="#000000" stroke-width="0.9"/>
+        <line x1="80" y1="165" x2="205" y2="286" stroke="#000000" stroke-width="0.9"/>
+
+        <!-- Lines Seller -> Use Cases -->
+        <line x1="600" y1="138" x2="475" y2="58" stroke="#000000" stroke-width="0.9"/>
+        <line x1="600" y1="142" x2="520" y2="102" stroke="#000000" stroke-width="0.9"/>
+        <line x1="600" y1="148" x2="520" y2="148" stroke="#000000" stroke-width="0.9"/>
+        <line x1="600" y1="154" x2="475" y2="194" stroke="#000000" stroke-width="0.9"/>
+        <line x1="600" y1="160" x2="520" y2="240" stroke="#000000" stroke-width="0.9"/>
+        <line x1="600" y1="165" x2="475" y2="286" stroke="#000000" stroke-width="0.9"/>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 1: KampusTrade Use Case Diagram</p>
+
+    <h3>3.2 Widget Tree and Navigation Flow</h3>
+    <p>
+      At application startup, <span class="code-inline">MultiProvider</span> wraps <span class="code-inline">KampusTradeApp</span> so every route can read live authentication, marketplace, offer, chat, safety, and theme state. Inside <span class="code-inline">MainShell</span>, an <span class="code-inline">IndexedStack</span> preserves scroll state across the four primary tabs while wrapping each tab in <span class="code-inline">HeroMode</span> to prevent duplicate Hero tag collisions across offstage tabs. On narrow viewports (below 900 px), <span class="code-inline">MainShell</span> renders the slide-out <span class="code-inline">Drawer</span> and the floating <span class="code-inline">CenterActionNavBar</span>; on wide web viewports (900 px and above), it switches to <span class="code-inline">DesktopTopNavBar</span>.
+    </p>
+
+    <div class="figure-box avoid-break">
+      <svg viewBox="0 0 680 235" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="10.5">
+        <!-- Root -->
+        <rect x="240" y="8" width="200" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="340" y="25" text-anchor="middle" font-weight="bold">MultiProvider (6 Providers)</text>
+
+        <line x1="340" y1="34" x2="340" y2="52" stroke="#000000"/>
+
+        <!-- MaterialApp -->
+        <rect x="195" y="52" width="290" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="340" y="69" text-anchor="middle" font-weight="bold">KampusTradeApp (MaterialApp + onGenerateRoute)</text>
+
+        <!-- Branches -->
+        <line x1="340" y1="78" x2="340" y2="96" stroke="#000000"/>
+        <line x1="95" y1="96" x2="585" y2="96" stroke="#000000"/>
+        <line x1="95" y1="96" x2="95" y2="112" stroke="#000000"/>
+        <line x1="340" y1="96" x2="340" y2="112" stroke="#000000"/>
+        <line x1="585" y1="96" x2="585" y2="112" stroke="#000000"/>
+
+        <!-- Auth Stack -->
+        <rect x="15" y="112" width="160" height="46" fill="#ffffff" stroke="#000000"/>
+        <text x="95" y="129" text-anchor="middle" font-weight="bold">Auth Routes</text>
+        <text x="95" y="145" text-anchor="middle">Splash / Login / Register</text>
+
+        <!-- MainShell -->
+        <rect x="215" y="112" width="250" height="46" fill="#ffffff" stroke="#000000"/>
+        <text x="340" y="129" text-anchor="middle" font-weight="bold">MainShell (Scaffold + IndexedStack)</text>
+        <text x="340" y="145" text-anchor="middle">Drawer / CenterActionNavBar / TopBar</text>
+
+        <!-- Pushed Routes -->
+        <rect x="495" y="112" width="175" height="46" fill="#ffffff" stroke="#000000"/>
+        <text x="582" y="129" text-anchor="middle" font-weight="bold">Pushed Named Routes</text>
+        <text x="582" y="145" text-anchor="middle">Detail / Form / Chat / Settings</text>
+
+        <!-- MainShell Children -->
+        <line x1="340" y1="158" x2="340" y2="174" stroke="#000000"/>
+        <line x1="120" y1="174" x2="560" y2="174" stroke="#000000"/>
+        <line x1="120" y1="174" x2="120" y2="188" stroke="#000000"/>
+        <line x1="266" y1="174" x2="266" y2="188" stroke="#000000"/>
+        <line x1="414" y1="174" x2="414" y2="188" stroke="#000000"/>
+        <line x1="560" y1="174" x2="560" y2="188" stroke="#000000"/>
+
+        <rect x="55" y="188" width="130" height="36" fill="#ffffff" stroke="#000000"/>
+        <text x="120" y="204" text-anchor="middle" font-weight="bold">HomeScreen</text>
+        <text x="120" y="218" text-anchor="middle">Featured + SliverGrid</text>
+
+        <rect x="201" y="188" width="130" height="36" fill="#ffffff" stroke="#000000"/>
+        <text x="266" y="204" text-anchor="middle" font-weight="bold">ExploreScreen</text>
+        <text x="266" y="218" text-anchor="middle">Search + GridView</text>
+
+        <rect x="349" y="188" width="130" height="36" fill="#ffffff" stroke="#000000"/>
+        <text x="414" y="204" text-anchor="middle" font-weight="bold">MyHubScreen</text>
+        <text x="414" y="218" text-anchor="middle">Listings + Offers List</text>
+
+        <rect x="495" y="188" width="130" height="36" fill="#ffffff" stroke="#000000"/>
+        <text x="560" y="204" text-anchor="middle" font-weight="bold">ProfileScreen</text>
+        <text x="560" y="218" text-anchor="middle">Impact + Reviews</text>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 2: KampusTrade Flutter Widget Tree</p>
+
+    <div class="figure-box avoid-break">
+      <svg viewBox="0 0 680 185" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="10.5">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+          </marker>
+        </defs>
+
+        <!-- Row 1: Onboarding -->
+        <rect x="16" y="18" width="96" height="32" fill="#ffffff" stroke="#000000"/>
+        <text x="64" y="38" text-anchor="middle">Splash (/)</text>
+
+        <line x1="112" y1="34" x2="148" y2="34" stroke="#000000" marker-end="url(#arrow)"/>
+        <rect x="150" y="18" width="100" height="32" fill="#ffffff" stroke="#000000"/>
+        <text x="200" y="38" text-anchor="middle">Login (/login)</text>
+
+        <line x1="250" y1="34" x2="288" y2="34" stroke="#000000" marker-end="url(#arrow)"/>
+        <rect x="290" y="18" width="120" height="32" fill="#ffffff" stroke="#000000"/>
+        <text x="350" y="38" text-anchor="middle">Register (/register)</text>
+
+        <!-- Splash/Login to MainShell -->
+        <line x1="64" y1="50" x2="64" y2="96" stroke="#000000"/>
+        <line x1="64" y1="96" x2="148" y2="96" stroke="#000000" marker-end="url(#arrow)"/>
+        <line x1="200" y1="50" x2="200" y2="78" stroke="#000000" marker-end="url(#arrow)"/>
+
+        <!-- Row 2: MainShell & Secondary Screens -->
+        <rect x="150" y="80" width="175" height="36" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+        <text x="237" y="96" text-anchor="middle" font-weight="bold">MainShell (/main)</text>
+        <text x="237" y="109" text-anchor="middle">Home | Explore | + | Hub | Profile</text>
+
+        <line x1="325" y1="90" x2="386" y2="90" stroke="#000000" marker-end="url(#arrow)"/>
+        <rect x="388" y="72" width="128" height="30" fill="#ffffff" stroke="#000000"/>
+        <text x="452" y="91" text-anchor="middle">Item Detail (/detail)</text>
+
+        <line x1="516" y1="87" x2="548" y2="87" stroke="#000000" marker-end="url(#arrow)"/>
+        <rect x="550" y="72" width="114" height="30" fill="#ffffff" stroke="#000000"/>
+        <text x="607" y="91" text-anchor="middle">Chat (/chat)</text>
+
+        <!-- Lower Pushed Screens -->
+        <line x1="237" y1="116" x2="237" y2="142" stroke="#000000"/>
+        <line x1="64" y1="142" x2="607" y2="142" stroke="#000000"/>
+        <line x1="64" y1="142" x2="64" y2="152" stroke="#000000" marker-end="url(#arrow)"/>
+        <line x1="196" y1="142" x2="196" y2="152" stroke="#000000" marker-end="url(#arrow)"/>
+        <line x1="336" y1="142" x2="336" y2="152" stroke="#000000" marker-end="url(#arrow)"/>
+        <line x1="472" y1="142" x2="472" y2="152" stroke="#000000" marker-end="url(#arrow)"/>
+        <line x1="607" y1="142" x2="607" y2="152" stroke="#000000" marker-end="url(#arrow)"/>
+
+        <rect x="12" y="153" width="106" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="65" y="170" text-anchor="middle">Sell Form (/form)</text>
+
+        <rect x="136" y="153" width="120" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="196" y="170" text-anchor="middle">Active Chats (/chats)</text>
+
+        <rect x="276" y="153" width="120" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="336" y="170" text-anchor="middle">Saved (/saved)</text>
+
+        <rect x="412" y="153" width="120" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="472" y="170" text-anchor="middle">Settings (/settings)</text>
+
+        <rect x="548" y="153" width="118" height="26" fill="#ffffff" stroke="#000000"/>
+        <text x="607" y="170" text-anchor="middle">About (/about)</text>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 3: KampusTrade Screen Navigation Flow</p>
+
+    <h3>3.3 Cloud Firestore Data Model and Security Rules</h3>
+    <p>
+      Cloud Firestore organizes data into seven root collections (with a <span class="code-inline">messages</span> subcollection under <span class="code-inline">chats</span>). Every collection is protected by document-level rules in <span class="code-inline">firestore.rules</span> using a default-deny fallback, strict field allowlists on creation, immutable ownership fields, cross-document verification for completed-trade reviews, and duplicate-report prevention.
+    </p>
+
+    <div class="figure-box avoid-break">
+      <svg viewBox="0 0 680 225" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="10">
+        <!-- users -->
+        <rect x="12" y="12" width="150" height="92" fill="#ffffff" stroke="#000000"/>
+        <line x1="12" y1="30" x2="162" y2="30" stroke="#000000"/>
+        <text x="87" y="25" text-anchor="middle" font-weight="bold">users/{userId}</text>
+        <text x="18" y="44">uid, fullName, email</text>
+        <text x="18" y="57">matricId, phone, photoBase64</text>
+        <text x="18" y="70">totalEarned, completedTrades</text>
+        <text x="18" y="83">isEmailVerified, ratingSum</text>
+        <text x="18" y="96">ratingCount, blockedUserIds</text>
+
+        <!-- listings -->
+        <rect x="200" y="12" width="165" height="92" fill="#ffffff" stroke="#000000"/>
+        <line x1="200" y1="30" x2="365" y2="30" stroke="#000000"/>
+        <text x="282" y="25" text-anchor="middle" font-weight="bold">listings/{listingId}</text>
+        <text x="206" y="44">listingId, sellerId, title</text>
+        <text x="206" y="57">type, category, price, status</text>
+        <text x="206" y="70">meetupZone, imageUrl</text>
+        <text x="206" y="83">isFeatured, featuredUntil</text>
+        <text x="206" y="96">reportCount, reportedBy</text>
+
+        <!-- offers -->
+        <rect x="405" y="12" width="140" height="92" fill="#ffffff" stroke="#000000"/>
+        <line x1="405" y1="30" x2="545" y2="30" stroke="#000000"/>
+        <text x="475" y="25" text-anchor="middle" font-weight="bold">offers/{offerId}</text>
+        <text x="411" y="44">offerId, listingId</text>
+        <text x="411" y="57">buyerId, sellerId</text>
+        <text x="411" y="70">offeredPrice, status</text>
+        <text x="411" y="83">handoverCode (4-digit)</text>
+        <text x="411" y="96">buyerRated, sellerRated</text>
+
+        <!-- chats -->
+        <rect x="12" y="132" width="170" height="82" fill="#ffffff" stroke="#000000"/>
+        <line x1="12" y1="150" x2="182" y2="150" stroke="#000000"/>
+        <text x="97" y="145" text-anchor="middle" font-weight="bold">chats/{chatId} + messages</text>
+        <text x="18" y="164">listingId, buyerId, sellerId</text>
+        <text x="18" y="177">participants[2], unreadBy</text>
+        <text x="18" y="190">lastMessage, updatedAt</text>
+        <text x="18" y="203">sub: senderId, text, sentAt</text>
+
+        <!-- reviews -->
+        <rect x="200" y="132" width="148" height="82" fill="#ffffff" stroke="#000000"/>
+        <line x1="200" y1="150" x2="348" y2="150" stroke="#000000"/>
+        <text x="274" y="145" text-anchor="middle" font-weight="bold">reviews/{offerId_uid}</text>
+        <text x="206" y="164">offerId, listingId</text>
+        <text x="206" y="177">reviewerId, revieweeId</text>
+        <text x="206" y="190">role (buyer/seller)</text>
+        <text x="206" y="203">rating (1-5), comment</text>
+
+        <!-- reports -->
+        <rect x="366" y="132" width="140" height="82" fill="#ffffff" stroke="#000000"/>
+        <line x1="366" y1="150" x2="506" y2="150" stroke="#000000"/>
+        <text x="436" y="145" text-anchor="middle" font-weight="bold">reports/{reportId}</text>
+        <text x="372" y="164">reporterId, targetType</text>
+        <text x="372" y="177">targetId, targetUserId</text>
+        <text x="372" y="190">reason, details</text>
+        <text x="372" y="203">status (Open), createdAt</text>
+
+        <!-- boost_transactions -->
+        <rect x="524" y="132" width="146" height="82" fill="#ffffff" stroke="#000000"/>
+        <line x1="524" y1="150" x2="670" y2="150" stroke="#000000"/>
+        <text x="597" y="145" text-anchor="middle" font-weight="bold">boost_transactions/{id}</text>
+        <text x="530" y="164">listingId, sellerId</text>
+        <text x="530" y="177">amountRm (5), days (7)</text>
+        <text x="530" y="190">paymentMethod, receiptRef</text>
+        <text x="530" y="203">receiptImageData, expiresAt</text>
+
+        <!-- Relationship lines -->
+        <line x1="162" y1="54" x2="200" y2="54" stroke="#000000"/>
+        <line x1="365" y1="54" x2="405" y2="54" stroke="#000000"/>
+        <line x1="87" y1="104" x2="87" y2="132" stroke="#000000"/>
+        <line x1="475" y1="104" x2="475" y2="118" stroke="#000000"/>
+        <line x1="274" y1="118" x2="597" y2="118" stroke="#000000"/>
+        <line x1="274" y1="118" x2="274" y2="132" stroke="#000000"/>
+        <line x1="436" y1="118" x2="436" y2="132" stroke="#000000"/>
+        <line x1="597" y1="118" x2="597" y2="132" stroke="#000000"/>
+      </svg>
+    </div>
+    <p class="figure-caption">Figure 4: Cloud Firestore Data Model Across All Seven Collections</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Collection</th>
+          <th style="width:42%;">Primary Fields</th>
+          <th style="width:36%;">Security Rule Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="code-inline">users</span></td>
+          <td><span class="code-inline">uid, fullName, email, matricId, phone, totalEarned, completedTrades, isEmailVerified, ratingSum, ratingCount, blockedUserIds</span></td>
+          <td>Signed-in read; owner create/update/delete; non-owner allowed only +1 <span class="code-inline">completedTrades</span> or +1..5 verified rating increment.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">listings</span></td>
+          <td><span class="code-inline">listingId, sellerId, title, type, category, price, status, meetupZone, isFeatured, featuredUntil, reportCount, reportedBy</span></td>
+          <td>Signed-in read; owner create/update/delete; non-seller allowed single non-duplicate +1 report update.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">offers</span></td>
+          <td><span class="code-inline">offerId, listingId, buyerId, sellerId, offeredPrice, status, handoverCode, buyerRated, sellerRated, completedAt</span></td>
+          <td>Buyer/seller read; buyer create (<span class="code-inline">Pending</span>) and delete; seller transitions <span class="code-inline">Pending &rarr; Accepted (4-digit PIN) &rarr; Completed</span>; participants set rated flag once.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">chats</span> + <span class="code-inline">messages</span></td>
+          <td><span class="code-inline">chatId, listingId, participants[2], lastMessage, unreadBy, updatedAt</span>; messages: <span class="code-inline">senderId, text, sentAt</span></td>
+          <td>Null-safe <span class="code-inline">get</span> and participant-only <span class="code-inline">list</span>/create/update; immutable messages; deletes denied.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">reports</span></td>
+          <td><span class="code-inline">reportId, reporterId, targetType, targetId, targetUserId, reason, details, status</span></td>
+          <td>Reporter-only read; authenticated non-self create; immutable (update/delete denied).</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">reviews</span></td>
+          <td><span class="code-inline">reviewId, offerId, reviewerId, revieweeId, role, rating (1-5), comment</span></td>
+          <td>Signed-in read; deterministic ID <span class="code-inline">offerId_uid</span> verified against <span class="code-inline">Completed</span> offer; immutable.</td>
+        </tr>
+        <tr>
+          <td><span class="code-inline">boost_transactions</span></td>
+          <td><span class="code-inline">transactionId, listingId, sellerId, amountRm (5), durationDays (7), paymentMethod, referenceCode, receiptRef, receiptImageData</span></td>
+          <td>Seller-only read; listing-owner create with exact RM5/7d and non-empty receipt image; immutable.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 3: Cloud Firestore Collections and Enforced Access Rules</p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: IMPLEMENTATION                                 -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h2>4. Implementation</h2>
+
+    <h3>4.1 Key Flutter Widgets and Features Adopted</h3>
+    <p>
+      The codebase in <span class="code-inline">lib/</span> follows a clean separation of models, providers, reusable widgets, and screens. Several Flutter mechanisms were adopted to meet usability, responsiveness, and campus safety goals:
+    </p>
+    <ul>
+      <li>Custom vector branding and navigation chrome: <span class="code-inline">KampusTradeLogo</span> renders an original vector exchange-ring, graduation cap, and handshake mark via <span class="code-inline">CustomPainter</span>, paired with a custom-painted concave pill dock (<span class="code-inline">CenterActionNavBar</span>) whose elevated center button opens the listing form directly.</li>
+      <li>Responsive mobile and desktop shell: <span class="code-inline">MainShell</span> checks viewport width against a 900 px breakpoint, rendering the floating bottom bar and drawer on phones while switching to <span class="code-inline">DesktopTopNavBar</span>, a three-column featured strip, and a four-column marketplace grid on web browsers.</li>
+      <li>Live Firestore streams and atomic batches: <span class="code-inline">StreamBuilder</span> powers Home, Explore, My Hub, Active Chats, Seller Chat, Saved Items, and Profile reviews. Multi-document actions (confirming a 4-digit Meetup PIN, submitting a trade review, reporting a listing, and logging a DuitNow boost receipt) execute inside <span class="code-inline">WriteBatch</span> commits so partial updates never leave inconsistent records.</li>
+      <li>Validated input forms: every screen accepting user text wraps fields in <span class="code-inline">Form</span> with a <span class="code-inline">GlobalKey&lt;FormState&gt;</span>, checking Malaysian <span class="code-inline">.edu.my</span> email format, Matric ID format (<span class="code-inline">^[A-Za-z]{1,3}\d{4,7}$</span>), numeric price bounds, message length caps, and required payment receipts.</li>
+      <li>On-device anti-scam engine (<span class="code-inline">ScamShield</span>): scans chat messages locally using regular expressions for upfront deposit phrases (such as deposit, booking fee, bayar dulu, bank in dulu), external URLs, and off-app chat redirects, displaying warnings without external API calls.</li>
+      <li>Local photo compression (<span class="code-inline">ImageHelper</span>): resizes camera and gallery uploads to 640 px at 60% JPEG quality, guards against Firestore's 1 MiB document ceiling, and caches decoded bytes in memory for smooth list scrolling.</li>
+    </ul>
+
+    <h3>4.2 Application Interface with Explanation (2 Screenshots per Page)</h3>
+    <p>
+      The following pages document 12 core KampusTrade screens (two screenshots per page) showing the full user flow from onboarding and browsing to Safe-Zone PIN trade confirmation, anti-scam chat, DuitNow QR ad boosting, and profile impact tracking.
+    </p>
+  </section>
+
+  <!-- SCREENSHOT PAGE 1 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 1 and 2: Splash Screen and Login Screen</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/01_splash.png" alt="Splash Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 1:<br>Splash Screen<br>(01_splash.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 1: Splash Screen (<span class="code-inline">splash_screen.dart</span>)</h3>
+            <p>
+              The Splash Screen displays the centered <span class="code-inline">KampusTradeLogo</span> vector icon, app name, tagline, loading indicator, and version badge over a solid Coastal Lagoon Teal background matching the native Android launch theme.
+            </p>
+            <p>
+              During the 1.4-second startup check, <span class="code-inline">AuthProvider</span> inspects Firebase Authentication state. Returning users with an active session reload their email verification status and route directly to <span class="code-inline">MainShell</span>, while signed-out users route to <span class="code-inline">LoginScreen</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/02_login.png" alt="Login Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 2:<br>Login Screen<br>(02_login.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 2: Login Screen (<span class="code-inline">login_screen.dart</span>)</h3>
+            <p>
+              The Login Screen authenticates existing users via Firebase Authentication using a validated <span class="code-inline">Form</span> containing Campus Email and Password fields, a password visibility toggle, and a Forgot Password dialog that dispatches a Firebase password reset link.
+            </p>
+            <p>
+              Inline validators check email syntax and a minimum 6-character password before calling <span class="code-inline">AuthProvider.login</span>. Authentication errors (wrong password, unknown account, network error) are translated into plain error messages inside a floating <span class="code-inline">SnackBar</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT PAGE 2 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 3 and 4: Register Screen and Home Feed</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/03_register.png" alt="Register Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 3:<br>Register Screen<br>(03_register.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 3: Register Screen (<span class="code-inline">register_screen.dart</span>)</h3>
+            <p>
+              The Register Screen captures six validated fields: Full Name (2 to 120 characters), Campus Email restricted to Malaysian university <span class="code-inline">.edu.my</span> domains, Matric ID validated against university format (such as S76229), Phone Number (8 to 30 characters), Password, and Confirm Password.
+            </p>
+            <p>
+              On submission, <span class="code-inline">AuthProvider.register</span> creates the Firebase Auth account, initializes the Firestore <span class="code-inline">users/{uid}</span> document with zeroed earnings and rating counters, and automatically triggers a Firebase verification email.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/04_home_feed.png" alt="Home Feed" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 4:<br>Home Feed<br>(04_home_feed.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 4: Home Feed (<span class="code-inline">home_screen.dart</span>)</h3>
+            <p>
+              Home displays an unverified-email reminder banner when needed, the horizontal Featured on Campus carousel of active 7-day Sponsored listings, quick category <span class="code-inline">ChoiceChip</span> filters, an Active Only toggle, and a responsive <span class="code-inline">SliverGrid</span> of live Firestore listings.
+            </p>
+            <p>
+              Listings flagged by three or more distinct students and listings from blocked users are automatically filtered out. On mobile, the floating <span class="code-inline">CenterActionNavBar</span> provides single-tap tab switching and a central Sell button; on web, a sticky top header replaces the dock.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT PAGE 3 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 5 and 6: Explore &amp; Search and Item Detail Screen</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/05_explore_search.png" alt="Explore and Search" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 5:<br>Explore &amp; Search<br>(05_explore_search.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 5: Explore &amp; Search (<span class="code-inline">explore_screen.dart</span>)</h3>
+            <p>
+              Explore combines a live keyword search field (matching title, description, category, meetup zone, and seller name), a three-way <span class="code-inline">SegmentedButton</span> (All, Goods, Services), dynamic category chips that adapt to the selected mode, and a sort menu (Newest First, Price Low to High, Price High to Low).
+            </p>
+            <p>
+              Results render inside a lazy-loading <span class="code-inline">GridView.builder</span> with empty-state reset controls so buyers can clear filters in one tap.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/06_item_detail.png" alt="Item Detail Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 6:<br>Item Detail Screen<br>(06_item_detail.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 6: Item Detail Screen (<span class="code-inline">item_detail_screen.dart</span>)</h3>
+            <p>
+              Subscribed to a live <span class="code-inline">listingStream</span>, Item Details shows the hero photo, RM price, Goods or Service badge, live status pill (Available, Reserved, or Sold), metadata chips, Campus Safe-Zone meetup card, full description, and the seller card with verified trust tier and live star rating.
+            </p>
+            <p>
+              Buyers can bookmark the item, report a suspicious listing via the flag icon, open listing-linked chat, or submit a validated Make Offer bottom sheet (both gated behind email verification). Listing owners instead see Edit Listing and Boost (RM5) actions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT PAGE 4 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 7 and 8: Add / Edit Listing Form and My Hub</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/07_add_edit_listing.png" alt="Add Edit Listing" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 7:<br>Add / Edit Listing<br>(07_add_edit_listing.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 7: Add / Edit Listing Form (<span class="code-inline">add_edit_listing_screen.dart</span>)</h3>
+            <p>
+              This dual-purpose CRUD form lets verified students publish a new listing or edit an existing one. Users can upload a photo from Camera or Gallery (compressed to a base64 Data URI) or paste an optional HTTP/HTTPS image URL.
+            </p>
+            <p>
+              Switching between Goods and Services dynamically updates the category dropdown and default condition. Validators enforce title length (3 to 150 characters), positive RM price (up to 1,000,000), meetup safe-zone selection, and description length (10 to 3,000 characters).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/08_my_hub.png" alt="My Hub" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 8:<br>My Hub<br>(08_my_hub.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 8: My Hub (<span class="code-inline">my_hub_screen.dart</span>)</h3>
+            <p>
+              My Hub separates seller and buyer workflows into two tabs: My Listings and Offers (with an active count badge). Under My Listings, sellers can edit items, change status, delete listings with confirmation, or launch the RM5/7d DuitNow QR Boost sheet with receipt upload.
+            </p>
+            <p>
+              Under Offers, accepting a pending offer reserves the item and generates a secret 4-digit Handover PIN shown to the buyer under Outgoing Offers. At the campus meetup, the seller taps Confirm Handover, enters the buyer's PIN to finalize the sale, and both sides can then submit a 1 to 5 star rating.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT PAGE 5 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 9 and 10: In-App Chat (with Scam Shield) and User Profile</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/09_in_app_chat.png" alt="In-App Chat" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 9:<br>In-App Chat<br>(09_in_app_chat.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 9: In-App Chat (<span class="code-inline">chat_screen.dart</span> &amp; <span class="code-inline">active_chats_screen.dart</span>)</h3>
+            <p>
+              Each chat room is linked to a specific listing with a pinned item strip and a direct Make Offer button for buyers. Messages stream in real time from <span class="code-inline">chats/{chatId}/messages</span> and automatically clear unread badges when opened.
+            </p>
+            <p>
+              A pinned Campus Safety banner reminds both users not to transfer deposits before meeting in person. <span class="code-inline">ScamShield</span> scans messages locally, displaying an inline alert under messages mentioning deposits, external links, or off-app transfers, while the AppBar flag icon lets users report or block the peer.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/10_profile_impact.png" alt="Profile Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 10:<br>Profile &amp; Impact<br>(10_profile_impact.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 10: Profile &amp; Campus Impact (<span class="code-inline">profile_screen.dart</span>)</h3>
+            <p>
+              The Profile screen shows the student's editable avatar, full name, verified trust badge (Trusted Student, Campus Verified, or Email Verified), live star rating summary, and Matric ID.
+            </p>
+            <p>
+              The My Campus Impact card displays real-time Total Earned (RM) and Completed Trades updated from Firestore after verified trades. Below it, shortcut rows open Active Chats (with unread badge), Saved Items (<span class="code-inline">saved_items_screen.dart</span>), About KampusTrade, and the three most recent verified trade reviews.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT PAGE 6 OF 6 -->
+  <section class="page-break">
+    <h3>Screens 11 and 12: Settings Screen and About KampusTrade</h3>
+    <div class="screenshot-pair">
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/11_settings.png" alt="Settings Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 11:<br>Settings Screen<br>(11_settings.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 11: Settings Screen (<span class="code-inline">settings_screen.dart</span>)</h3>
+            <p>
+              Settings provides persistent Light/Dark Material 3 theme switching and push notification preferences backed by <span class="code-inline">ThemeProvider</span> and <span class="code-inline">shared_preferences</span>.
+            </p>
+            <p>
+              Students can also edit their Full Name, Matric ID, and Phone Number via a validated dialog, trigger a Firebase password reset email, view and unblock users from the Blocked Users dialog, and sign out safely with a confirmation prompt.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-item">
+        <div class="screenshot-row">
+          <div class="screenshot-frame">
+            <img src="screenshots/12_about.png" alt="About Screen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;">Insert Screenshot 12:<br>About Screen<br>(12_about.png)</span>
+          </div>
+          <div class="screenshot-desc">
+            <h3>Screen 12: About KampusTrade (<span class="code-inline">about_screen.dart</span>)</h3>
+            <p>
+              The About screen displays the custom vector <span class="code-inline">KampusTradeLogo</span>, current release version (Version 4.1), and three concise information cards explaining Our Campus Mission, the Zero-Commission Promise funded by optional RM5/week DuitNow QR boosts, and the Campus Anti-Scam Safety layers.
+            </p>
+            <p>
+              Together with the <span class="code-inline">ActiveChatsScreen</span> and <span class="code-inline">SavedItemsScreen</span> utility routes, the completed application delivers 14 functional screens across both Android and responsive desktop web.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: TESTING                                        -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h2>5. Testing</h2>
+
+    <h3>5.1 Automated Widget and Unit Test Results</h3>
+    <p>
+      I wrote automated tests in <span class="code-inline">test/widget_test.dart</span> and executed <span class="code-inline">flutter analyze --no-fatal-infos</span> and <span class="code-inline">flutter test</span> against the codebase. Static analysis finished with zero errors and zero warnings. All eight automated tests passed, covering <span class="code-inline">AboutScreen</span> and <span class="code-inline">KampusTradeLogo</span> rendering, <span class="code-inline">CenterActionNavBar</span> tab switching and Sell CTA callbacks, <span class="code-inline">DesktopTopNavBar</span> navigation and badges, <span class="code-inline">ThemeProvider</span> preference persistence, model serialization (<span class="code-inline">UserModel</span>, <span class="code-inline">ListingModel</span>, <span class="code-inline">OfferModel</span>, <span class="code-inline">ChatRoomModel</span>, <span class="code-inline">BoostTransactionModel</span>), <span class="code-inline">ImageHelper</span> URI validation, and <span class="code-inline">ScamShield</span> detection rules.
+    </p>
+
+    <h3>5.2 Functional and Security Test Cases</h3>
+    <p>
+      Table 4 summarizes the manual end-to-end test cases verified on Android (release APK) and Microsoft Edge (Flutter Web) against the live <span class="code-inline">kampustrade-app</span> Firebase project.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:7%;">ID</th>
+          <th style="width:17%;">Module</th>
+          <th style="width:27%;">Test Action</th>
+          <th style="width:27%;">Expected Result</th>
+          <th style="width:14%;">Actual Result</th>
+          <th style="width:8%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">TC01</td>
+          <td>Registration Validation</td>
+          <td>Submit Register form with Gmail address or invalid Matric ID.</td>
+          <td>Form rejects input with inline <span class="code-inline">.edu.my</span> and Matric ID format errors.</td>
+          <td>Inline red validation errors displayed; no account created.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC02</td>
+          <td>Email Verification Gate</td>
+          <td>Sign in with unverified account and tap Center (+) Sell button.</td>
+          <td>Prompt appears blocking posting until user clicks email link and taps I've Verified.</td>
+          <td>Prompt displayed; after clicking link and refreshing, posting was enabled.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC03</td>
+          <td>Listing Create (CRUD)</td>
+          <td>Fill valid Goods listing with gallery photo and tap Submit Listing.</td>
+          <td>Compressed photo saves to Firestore and card appears on Home feed immediately.</td>
+          <td>Listing published and streamed live to Home and My Hub.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC04</td>
+          <td>Listing Update &amp; Delete</td>
+          <td>Edit listing price in My Hub, then delete a test listing.</td>
+          <td>Price updates in real time across feeds; deleted item disappears after confirmation.</td>
+          <td>Updated price and deletion reflected immediately in Firestore.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC05</td>
+          <td>Explore Search &amp; Filter</td>
+          <td>Search keyword, switch to Services, select Tutoring, sort Price Low to High.</td>
+          <td>GridView filters matching services and orders ascending by price.</td>
+          <td>Exact filtered and sorted results rendered cleanly.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC06</td>
+          <td>In-App Chat Creation</td>
+          <td>Buyer taps Chat Seller on another student's listing and sends a message.</td>
+          <td>Chat room opens without permission errors; unread badge increments for seller.</td>
+          <td>Chat opened cleanly; message synced in real time to seller.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC07</td>
+          <td>Chat Scam Shield</td>
+          <td>Type a message containing "bayar dulu RM20 deposit" or an external URL.</td>
+          <td>Pre-send warning dialog appears and flagged bubble displays inline Scam Shield alert.</td>
+          <td>Warning dialog and inline alert card rendered on-device.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC08</td>
+          <td>Offer &amp; 4-Digit PIN</td>
+          <td>Buyer submits offer; seller taps Accept Offer; seller enters wrong then right PIN.</td>
+          <td>Item becomes Reserved and buyer sees 4-digit PIN; wrong PIN rejected; right PIN marks Sold and credits Impact.</td>
+          <td>Wrong PIN blocked; valid PIN completed trade and incremented totals.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC09</td>
+          <td>Mutual Verified Rating</td>
+          <td>After PIN handover, buyer rates seller 5 stars and seller rates buyer 5 stars.</td>
+          <td>Reviews save to <span class="code-inline">reviews</span>; average star badge updates; duplicate rating blocked.</td>
+          <td>Star badge updated on Profile and Item Detail; button locked after rating.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC10</td>
+          <td>Report Scam &amp; Block</td>
+          <td>Report a listing with reason and enable Also block this user.</td>
+          <td>Report logged in <span class="code-inline">reports</span>, <span class="code-inline">reportCount</span> increments, seller's items hidden from feed.</td>
+          <td>Report persisted; seller hidden until unblocked in Settings.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC11</td>
+          <td>DuitNow QR Ad Boost</td>
+          <td>Open Boost Ad, enter receipt ref, attach screenshot, tap Submit Receipt &amp; Boost.</td>
+          <td>Transaction saved in <span class="code-inline">boost_transactions</span>; listing appears in Featured on Campus for 7 days.</td>
+          <td>Receipt stored and Sponsored badge appeared on Home carousel.</td>
+          <td class="num">Pass</td>
+        </tr>
+        <tr>
+          <td class="num">TC12</td>
+          <td>Theme &amp; Responsive Web</td>
+          <td>Toggle Dark Mode in Settings, restart app, and resize browser above/below 900 px.</td>
+          <td>Dark Mode persists via <span class="code-inline">shared_preferences</span>; layout switches between pill dock and top bar cleanly.</td>
+          <td>Theme persisted; both mobile and desktop layouts rendered without overflow.</td>
+          <td class="num">Pass</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 4: Functional and Security End-to-End Test Cases</p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 6: CONCLUSION (~1/2 PAGE)                         -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h2>6. Conclusion</h2>
+
+    <h3>6.1 Summary, Limitations and Future Work</h3>
+    <p>
+      KampusTrade achieves all four project objectives by delivering a working, 14-screen Flutter application backed by Provider state management, Firebase Authentication, and Cloud Firestore. Beyond standard marketplace CRUD, the project introduces four campus-specific innovations: a unified Goods and Micro-Services feed paired with predefined Campus Safe-Zone meetup points, a two-party 4-digit Safe-Zone Handover PIN that prevents fake trade inflation, an on-device Chat Scam Shield with community auto-hide reporting and mutual verified ratings, and a self-service RM5/week DuitNow QR Featured Ad checkout.
+    </p>
+
+    <p>
+      In direct support of UN SDG 8 (Target 8.3), KampusTrade removes platform sales commissions so students retain 100% of their proceeds from pre-loved goods and skill-based sessions while measuring personal side-income on their Campus Impact dashboard.
+    </p>
+
+    <p>
+      Three limitations remain in Version 4.2. First, running entirely on Firebase's free Spark plan means DuitNow QR boost receipts are verified asynchronously via Firestore logs rather than automatically through a payment gateway webhook, and notifications only fire while the app is open or in background memory rather than when swiped away. Second, listing photos and receipts stored as compressed base64 strings inside Firestore documents are limited to one image per listing to stay under Firestore's 1 MiB document size cap. Third, email verification relies on Firebase's default mailer, which university mail servers sometimes route to Spam folders until custom SMTP is configured. Future work will add Cloud Storage for multi-photo galleries, integrate an automated ToyyibPay or PayNet DuitNow API webhook for instant boost verification, and deploy Firebase Cloud Messaging with Cloud Functions for background push alerts when the app is closed.
+    </p>
+
+    <h3>6.2 Reflection on AI Tool Use</h3>
+    <p>
+      [Write your own ~1/2-page personal reflection here per Section 8.2(4): explain specifically how AI tools helped during brainstorming, debugging, or checking grammar, any moments where AI output was wrong or needed correction (for example, Firestore permission-denied bugs on chat/offers, duplicate Hero tags, or off-center splash alignment), and how you tested and verified every feature yourself on Android and Web.]
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PART B: BUSINESS REPORT (MAX 3 PAGES)                     -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>Part B: Business Report</h1>
+
+    <h2>7. Business Opportunity Analysis and Sustainability</h2>
+
+    <h3>7.1 Business Opportunities</h3>
+    <p>
+      Charging sales commissions discourages price-sensitive university students from posting low-value items such as RM10 textbooks or RM20 tutoring sessions. KampusTrade therefore keeps standard peer-to-peer trading free and evaluates three non-commission business opportunities.
+    </p>
+    <p>
+      The first opportunity is self-service weekly Featured Ad boosts priced at RM5 for 7 days. Student sellers who need fast sales during semester-end move-out weeks or exam tutoring periods pay RM5 through DuitNow QR to pin their listing in the Home Featured on Campus carousel with a Sponsored badge.
+    </p>
+    <p>
+      The second opportunity is a RM25 per month Verified Campus Micro-Vendor Storefront subscription. Student-run food stalls, printing shops, parcel runners, and registered clubs can subscribe to receive recurring service slots, a vendor badge, and priority search visibility.
+    </p>
+    <p>
+      The third opportunity is white-label institutional campus licensing (B2B). Under this model, KampusTrade licenses its codebase and safety workflow (campus <span class="code-inline">.edu.my</span> verification, Safe-Zone Handover PIN, and scam reporting) to university Student Affairs divisions (Hal Ehwal Pelajar) or entrepreneurship centers across Malaysian public universities for an annual maintenance fee.
+    </p>
+
+    <h3>7.2 Market and Competitor Analysis</h3>
+    <p>
+      The initial addressable market consists of students living on and around Universiti Malaysia Terengganu, with expansion potential to public university campuses across Malaysia where student residential colleges create high-density, walkable meetup zones. Existing alternatives do not combine campus verification, unified goods-and-services discovery, and anti-scam meetup verification in one tool (Table 5).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Dimension</th>
+          <th style="width:22%;">KampusTrade</th>
+          <th style="width:20%;">WhatsApp / Telegram Groups</th>
+          <th style="width:20%;">Carousell</th>
+          <th style="width:20%;">Facebook Marketplace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>User Verification</td>
+          <td><span class="code-inline">.edu.my</span> email, Matric ID &amp; email verification</td>
+          <td>Phone number only; outsiders join via invite links</td>
+          <td>Open public accounts</td>
+          <td>General Facebook accounts</td>
+        </tr>
+        <tr>
+          <td>Goods &amp; Micro-Services</td>
+          <td>Unified toggle and dedicated campus categories</td>
+          <td>Unstructured chat messages</td>
+          <td>Focused mainly on physical goods</td>
+          <td>Focused mainly on physical goods</td>
+        </tr>
+        <tr>
+          <td>Anti-Scam Controls</td>
+          <td>4-digit Meetup PIN, Chat Scam Shield, 3-report auto-hide</td>
+          <td>Manual group admin moderation</td>
+          <td>In-app buyer protection fees on shipped orders</td>
+          <td>Minimal local meetup protection</td>
+        </tr>
+        <tr>
+          <td>Seller Fees</td>
+          <td>0% commission; optional RM5/7d DuitNow QR boost</td>
+          <td>Free, but zero searchability</td>
+          <td>Paid bump coins and platform protection fees</td>
+          <td>Free listings; paid Meta ads</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 5: Competitor Comparison for Malaysian Campus Peer-to-Peer Trading</p>
+
+    <h3>7.3 Value Proposition and Business Model</h3>
+    <p>
+      Structured around the Business Model Canvas framework (Osterwalder &amp; Pigneur, 2010), KampusTrade delivers distinct value to each user group. Student buyers gain structured search, campus-verified peers, and safe-zone meetups with zero shipping cost. Student sellers keep 100% of their sale price while gaining optional RM5 visibility boosts when selling urgently. Campus micro-entrepreneurs gain a trusted channel to reach verified students without competing against off-campus commercial advertisers.
+    </p>
+    <p>
+      The core revenue model is freemium micro-advertising. Basic goods and services listings remain free to maximize active inventory and student adoption. Revenue enters through optional RM5/7-day Featured Ad boosts settled via Malaysia's national DuitNow QR standard (PayNet, 2026), which carries zero merchant setup cost for early campus operations and works across all major Malaysian banking apps and e-wallets (MAE, Touch 'n Go eWallet, CIMB Octo, and Bank Islam).
+    </p>
+
+    <h3>7.4 Evaluation and Prioritisation</h3>
+    <p>
+      To prioritize which opportunity to launch first, all three options were evaluated against five weighted criteria scored on a 1 to 5 scale (where 5 is strongest). Table 6 presents the weighted scoring matrix.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Evaluation Criterion</th>
+          <th style="width:12%;" class="num">Weight</th>
+          <th style="width:20%;" class="num">Opp. 1: RM5/7d Featured Boosts</th>
+          <th style="width:20%;" class="num">Opp. 2: RM25/mo Vendor Storefront</th>
+          <th style="width:20%;" class="num">Opp. 3: University B2B Licensing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Technical Feasibility (Built Now)</td>
+          <td class="num">25%</td>
+          <td class="num">5 (1.25)</td>
+          <td class="num">4 (1.00)</td>
+          <td class="num">2 (0.50)</td>
+        </tr>
+        <tr>
+          <td>Student Affordability &amp; Adoption</td>
+          <td class="num">25%</td>
+          <td class="num">5 (1.25)</td>
+          <td class="num">3 (0.75)</td>
+          <td class="num">3 (0.75)</td>
+        </tr>
+        <tr>
+          <td>Revenue &amp; Scaling Potential</td>
+          <td class="num">20%</td>
+          <td class="num">3 (0.60)</td>
+          <td class="num">4 (0.80)</td>
+          <td class="num">5 (1.00)</td>
+        </tr>
+        <tr>
+          <td>SDG 8 Social Alignment</td>
+          <td class="num">15%</td>
+          <td class="num">5 (0.75)</td>
+          <td class="num">4 (0.60)</td>
+          <td class="num">4 (0.60)</td>
+        </tr>
+        <tr>
+          <td>Speed to Market</td>
+          <td class="num">15%</td>
+          <td class="num">5 (0.75)</td>
+          <td class="num">3 (0.45)</td>
+          <td class="num">1 (0.15)</td>
+        </tr>
+        <tr>
+          <td><strong>Weighted Total Score (Max 5.00)</strong></td>
+          <td class="num"><strong>100%</strong></td>
+          <td class="num"><strong>4.60 (Rank 1)</strong></td>
+          <td class="num"><strong>3.60 (Rank 2)</strong></td>
+          <td class="num"><strong>3.00 (Rank 3)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Table 6: Weighted Scoring Matrix for Prioritising Business Opportunities</p>
+
+    <p>
+      Opportunity 1 (RM5/7-day Featured Ad Boosts) ranks first at 4.60 out of 5.00 because it is already implemented in Version 4.1 via DuitNow QR and Firestore receipt logging, stays affordable for individual students, and generates immediate cash flow without blocking free listings. Opportunity 2 ranks second (3.60) as the logical next step once campus user density grows. Opportunity 3 ranks third (3.00) because university procurement cycles take longer and require a proven pilot track record first.
+    </p>
+
+    <h3>7.5 Commercialisation and Sustainability Plan</h3>
+    <p>
+      Commercialisation follows three stages timed around the university academic calendar. During Phase 1 (Months 1 to 3, UMT Campus Pilot), KampusTrade launches via the Android APK and web build at the start of semester and during move-out weeks when textbook and dorm-item demand rises. Operating on Firebase's free Spark tier keeps fixed server expenses at zero while gathering real DuitNow QR boost receipts and student feedback.
+    </p>
+    <p>
+      In Phase 2 (Months 4 to 9, Automated Payments and Campus Vendors), the backend moves to Firebase Blaze pay-as-you-go once usage exceeds free-tier limits. This stage adds an automated Malaysian FPX and DuitNow gateway (such as ToyyibPay or Billplz) with a serverless webhook for instant boost verification, alongside the RM25 per month Storefront tier for student clubs and campus micro-vendors.
+    </p>
+    <p>
+      In Phase 3 (Months 10 to 18, Multi-Campus Expansion), a campus selector extends support to additional Malaysian <span class="code-inline">.edu.my</span> institutions such as UniSZA, UMP, and UTM, with student ambassadors on each campus curating safe-zone meetup locations and local moderation. Because Firebase scales on usage-based billing (Firebase, 2026), weekly Featured Ad volume during peak exam and move-out weeks can cover cloud hosting, custom SMTP delivery, and Google Play registration costs while keeping everyday student trading free of commissions.
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- REFERENCES (APA 7TH EDITION - SEPARATE PAGE)              -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>References</h1>
+
+    <p class="apa-ref">
+      Firebase. (2026). <em>Cloud Firestore documentation</em>. Google. https://firebase.google.com/docs/firestore
+    </p>
+    <p class="apa-ref">
+      Flutter. (2026). <em>Flutter documentation: Architectural overview and state management</em>. Google. https://docs.flutter.dev/
+    </p>
+    <p class="apa-ref">
+      Napoli, M. L. (2019). <em>Beginning Flutter: A hands-on guide to app development</em>. John Wiley &amp; Sons.
+    </p>
+    <p class="apa-ref">
+      Osterwalder, A., &amp; Pigneur, Y. (2010). <em>Business model generation: A handbook for visionaries, game changers, and challengers</em>. John Wiley &amp; Sons.
+    </p>
+    <p class="apa-ref">
+      Payments Network Malaysia (PayNet). (2026). <em>DuitNow QR overview and technical documentation</em>. https://paynet.my
+    </p>
+    <p class="apa-ref">
+      United Nations. (2015). <em>Transforming our world: The 2030 Agenda for Sustainable Development (Goal 8: Decent Work and Economic Growth)</em>. United Nations Department of Economic and Social Affairs. https://sdgs.un.org/goals/goal8
+    </p>
+    <p class="apa-ref">
+      Wu, W. (2018). <em>React Native vs Flutter, cross-platform mobile application frameworks</em> [Bachelor's thesis, Metropolia University of Applied Sciences]. Theseus. https://www.theseus.fi/handle/10024/146232
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- APPENDIX: AI USE LOG & AI USE DECLARATION (SECTION 8.3)   -->
+  <!-- ========================================================= -->
+  <section class="page-break">
+    <h1>Appendix: AI Use Log and AI Use Declaration</h1>
+
+    <h2>A.1 AI Use Log</h2>
+    <p>
+      Record each significant use of AI tools from your saved chat history across the project (Section 8.3). Add rows as needed.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:5%;" class="num">No.</th>
+          <th style="width:11%;">Date</th>
+          <th style="width:12%;">AI Tool</th>
+          <th style="width:11%;">Used For (Report / App)</th>
+          <th style="width:22%;">Prompt Summary</th>
+          <th style="width:22%;">How You Used or Changed the Output</th>
+          <th style="width:17%;">Where (Section / File)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td>[Date]</td>
+          <td>[Tool]</td>
+          <td>[App / Report]</td>
+          <td>[Summarize prompt]</td>
+          <td>[Explain how you reviewed, tested, or modified it]</td>
+          <td>[File / Section]</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2>A.2 AI Use Declaration</h2>
+    <div style="border: 1px solid #000000; padding: 16pt; margin-top: 12pt;">
+      <p style="margin-bottom: 12pt;">
+        I, <strong>Muhammad Zikry Zuhairi Bin Shahrizal</strong> (Matric No. <strong>S76229</strong>), declare that (tick one):
+      </p>
+      <p style="margin-bottom: 8pt;">
+        &#9744; I did not use any AI tool in this project.
+      </p>
+      <p style="margin-bottom: 14pt;">
+        &#9744; I used AI tools as recorded in my AI Use Log, which is complete and accurate.
+      </p>
+      <p style="margin-bottom: 24pt;">
+        I have reviewed, tested and understood all AI-assisted content, and I take full responsibility for my submission. I understand that undeclared AI use will be treated as academic dishonesty.
+      </p>
+      <p style="margin-bottom: 0;">
+        Signature: ____________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: ______________________
+      </p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

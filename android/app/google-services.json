@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "108551927353",
+    "project_id": "kampustrade-app",
+    "storage_bucket": "kampustrade-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:108551927353:android:61268151cadc63e41e7fe8",
+        "android_client_info": {
+          "package_name": "com.example.kampustrade"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVOx_vMe91N4pUgLCqtBh96cJ-vwbieRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
