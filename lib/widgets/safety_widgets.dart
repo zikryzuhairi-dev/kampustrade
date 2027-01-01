@@ -553,15 +553,85 @@ class _ReportScamFormState extends State<_ReportScamForm> {
 /// verify a safe-zone handover and complete the trade.
 // AI-assisted: Google Antigravity, see AI Log #6
 Future<void> showConfirmHandoverDialog(
-  BuildContext context,
-  OfferModel offer,
-) async {
-  final pinCtrl = TextEditingController();
-  final formKey = GlobalKey<FormState>();
+    BuildContext context,
+    OfferModel offer,
+    ) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final offerProvider = context.read<OfferProvider>();
 
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (dialogCtx) => AlertDialog(
+    builder: (_) => _ConfirmHandoverDialog(
+      offer: offer,
+      offerProvider: offerProvider,
+    ),
+  );
+
+  if (confirmed == true) {
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          'Handover verified! RM${offer.offeredPrice.toStringAsFixed(0)} added to your Campus Impact. You can now rate the buyer.',
+        ),
+        backgroundColor: AppColors.successGreen,
+      ),
+    );
+  }
+}
+
+class _ConfirmHandoverDialog extends StatefulWidget {
+  final OfferModel offer;
+  final OfferProvider offerProvider;
+
+  const _ConfirmHandoverDialog({
+    required this.offer,
+    required this.offerProvider,
+  });
+
+  @override
+  State<_ConfirmHandoverDialog> createState() => _ConfirmHandoverDialogState();
+}
+
+class _ConfirmHandoverDialogState extends State<_ConfirmHandoverDialog> {
+  final _pinCtrl = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  bool _submitting = false;
+  String? _errorText;
+
+  @override
+  void dispose() {
+    _pinCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _verify() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      _submitting = true;
+      _errorText = null;
+    });
+
+    try {
+      await widget.offerProvider.confirmMeetupHandover(
+        offer: widget.offer,
+        enteredCode: _pinCtrl.text.trim(),
+      );
+      if (!mounted) return;
+      FocusScope.of(context).unfocus();
+      Navigator.of(context).pop(true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _errorText = e.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AlertDialog(
       title: const Row(
         children: [
           Icon(Icons.pin_outlined, color: AppColors.lagoonTeal),
@@ -570,18 +640,19 @@ Future<void> showConfirmHandoverDialog(
         ],
       ),
       content: Form(
-        key: formKey,
+        key: _formKey,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Ask ${offer.buyerName} for their secret 4-digit Meetup PIN at the campus safe-zone after handing over "${offer.listingTitle}".',
-              style: Theme.of(dialogCtx).textTheme.bodySmall,
+              'Ask ${widget.offer.buyerName} for their secret 4-digit Meetup PIN at the campus safe-zone after handing over "${widget.offer.listingTitle}".',
+              style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 14),
             TextFormField(
-              controller: pinCtrl,
+              controller: _pinCtrl,
+              enabled: !_submitting,
               keyboardType: TextInputType.number,
               maxLength: 4,
               textAlign: TextAlign.center,
@@ -602,53 +673,39 @@ Future<void> showConfirmHandoverDialog(
                 return null;
               },
             ),
+            if (_errorText != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _errorText!,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.dangerRed,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ],
         ),
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(dialogCtx, false),
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
           child: const Text('Cancel'),
         ),
         ElevatedButton(
-          onPressed: () async {
-            if (!formKey.currentState!.validate()) return;
-            try {
-              await context.read<OfferProvider>().confirmMeetupHandover(
-                    offer: offer,
-                    enteredCode: pinCtrl.text.trim(),
-                  );
-              if (dialogCtx.mounted) Navigator.pop(dialogCtx, true);
-            } catch (e) {
-              if (dialogCtx.mounted) {
-                ScaffoldMessenger.of(dialogCtx).showSnackBar(
-                  SnackBar(
-                    content: Text(e.toString().replaceFirst('Exception: ', '')),
-                    backgroundColor: AppColors.dangerRed,
-                  ),
-                );
-              }
-            }
-          },
-          child: const Text('Verify PIN', maxLines: 1, softWrap: false),
+          onPressed: _submitting ? null : _verify,
+          child: _submitting
+              ? const SizedBox(
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+              : const Text('Verify PIN', maxLines: 1, softWrap: false),
         ),
       ],
-    ),
-  );
-
-  pinCtrl.dispose();
-
-  if (confirmed == true && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Handover verified! RM${offer.offeredPrice.toStringAsFixed(0)} added to your Campus Impact. You can now rate the buyer.',
-        ),
-        backgroundColor: AppColors.successGreen,
-      ),
     );
   }
 }
+
 
 /// Interactive 1-5 star rating sheet for mutual post-trade student reviews.
 // AI-assisted: Google Antigravity, see AI Log #6
