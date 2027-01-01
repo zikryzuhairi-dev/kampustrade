@@ -11,7 +11,7 @@ import '../../widgets/desktop_top_nav_bar.dart';
 import '../../widgets/kampustrade_logo.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/safety_widgets.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 enum _HomeTypeFilter { all, goods, services }
 
@@ -239,6 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   .toList();
               final filteredListings = _applyFilter(allListings, isDesktop);
 
+              // AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
               Widget scrollBody = CustomScrollView(
                 slivers: [
                   const SliverToBoxAdapter(

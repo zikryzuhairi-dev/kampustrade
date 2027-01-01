@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+// AI-assisted: Google Antigravity, see AI Log #6
 class ReportModel {
   final String id;
   final String reporterId;

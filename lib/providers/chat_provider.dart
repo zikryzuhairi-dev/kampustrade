@@ -17,6 +17,7 @@ class ChatProvider with ChangeNotifier {
     return '${listingId}_${buyerId}_$sellerId';
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #4
   Future<ChatRoomModel> getOrCreateChatRoom({
     required ListingModel listing,
     required String buyerId,
@@ -118,6 +119,7 @@ class ChatProvider with ChangeNotifier {
     }
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #4
   Future<void> sendMessage({
     required String chatId,
     required String senderId,

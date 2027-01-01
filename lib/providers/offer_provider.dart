@@ -141,6 +141,7 @@ class OfferProvider with ChangeNotifier {
   /// Accepting reserves the listing and generates a secret 4-digit Meetup PIN
   /// shown to the buyer; SDG 8 metrics unlock once the seller verifies the PIN
   /// in person at the campus Safe-Zone meetup.
+  // AI-assisted: Google Antigravity, see AI Log #4 & #6
   Future<void> respondToOffer({
     required OfferModel offer,
     required String newStatus, // 'Accepted' or 'Declined'
@@ -199,6 +200,7 @@ class OfferProvider with ChangeNotifier {
   /// Two-party Safe-Zone Handover confirmation.
   /// Seller enters the buyer's secret 4-digit PIN to finalize the trade,
   /// mark the listing Sold, update SDG 8 metrics, and unlock mutual ratings.
+  // AI-assisted: Google Antigravity, see AI Log #6
   Future<void> confirmMeetupHandover({
     required OfferModel offer,
     required String enteredCode,

@@ -75,6 +75,7 @@ class _MainShellState extends State<MainShell> {
     final user = auth.currentUser;
     final uid = auth.currentUid;
     final theme = Theme.of(context);
+    // AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
     final isDesktop = MediaQuery.sizeOf(context).width >= kDesktopBreakpoint;
 
     final pages = [

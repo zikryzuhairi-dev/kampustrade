@@ -23,6 +23,7 @@ class ScamAlertResult {
 }
 
 /// On-device deterministic anti-scam rules for KampusTrade (zero external API).
+/// // AI-assisted: Google Antigravity, see AI Log #6
 class ScamShield {
   static final Random _secureRandom = Random.secure();
 

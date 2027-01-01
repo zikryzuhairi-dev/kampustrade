@@ -4,6 +4,7 @@ import '../core/theme/app_theme.dart';
 
 /// Style 04 Floating Pill Bottom Navigation Bar with sculpted central cradle
 /// and elevated Sunlit Marigold (+) Center Action Button for selling/listing.
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class CenterActionNavBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onTabSelected;
@@ -11,7 +12,6 @@ class CenterActionNavBar extends StatelessWidget {
   final int pendingOffersCount;
 
   /// Reserve this much bottom padding on scrollable mobile screens so the
-  /// floating dock never obscures the final items (antislop R-03).
   static const double reservedScrollPadding = 112;
 
   const CenterActionNavBar({
@@ -244,6 +244,7 @@ class _NavTabButton extends StatelessWidget {
   }
 }
 
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class _NotchedPillDockPainter extends CustomPainter {
   final Color fillColor;
   final Color borderColor;

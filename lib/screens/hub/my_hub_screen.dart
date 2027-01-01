@@ -574,6 +574,7 @@ class _MyHubScreenState extends State<MyHubScreen> {
     );
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #4 & #6
   Widget _buildOffersTab(String uid, bool isDesktop) {
     final offerProvider = context.read<OfferProvider>();
     final theme = Theme.of(context);

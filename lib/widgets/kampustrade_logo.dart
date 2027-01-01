@@ -65,6 +65,7 @@ class KampusTradeLogo extends StatelessWidget {
 }
 
 /// Pure vector CustomPainter used both in-app and to generate Android/Web PNG icons.
+// AI-assisted: Google Antigravity, see AI Log #5
 class KampusTradeLogoPainter extends CustomPainter {
   final Color surfaceCutoutColor;
   final bool paintBackdrop;

@@ -12,7 +12,7 @@ import '../../widgets/center_action_nav_bar.dart';
 import '../../widgets/desktop_top_nav_bar.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/safety_widgets.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

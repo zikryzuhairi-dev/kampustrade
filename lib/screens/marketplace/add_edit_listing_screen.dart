@@ -7,7 +7,7 @@ import '../../models/listing_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/listing_provider.dart';
 import '../../widgets/listing_card.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 class AddEditListingScreen extends StatefulWidget {
   final ListingModel? existingListing;
@@ -117,6 +117,7 @@ class _AddEditListingScreenState extends State<AddEditListingScreen> {
     }
   }
 
+  // AI-assisted: Gemini, see AI Log #3
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 

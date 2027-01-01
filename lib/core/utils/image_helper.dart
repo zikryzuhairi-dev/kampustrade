@@ -9,6 +9,7 @@ class ImageHelper {
 
   /// Picks an image from [source], compresses it for Firestore storage,
   /// and returns a `data:image/jpeg;base64,...` URI (or null if cancelled).
+  // AI-assisted: Google Antigravity, see AI Log #4
   static Future<String?> pickAndEncodeImage(
     ImageSource source, {
     double maxDimension = 640,
@@ -86,6 +87,7 @@ class ImageHelper {
     return value.startsWith('http://') || value.startsWith('https://');
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #4
   static Uint8List? decodeDataUri(String dataUri) {
     if (!isDataUri(dataUri)) return null;
     final cached = _decodedCache[dataUri];

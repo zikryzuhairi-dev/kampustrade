@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 /// KampusTrade v3.0 60-30-10 Design Tokens (Coastal Lagoon & Sunlit Marigold).
 /// All neutral shades share the same 185 deg seafoam-pearl hue.
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class AppColors {
   // 60% Main Color: Seafoam-Pearl canvas & pure card surfaces (Light)
   static const Color scaffoldBg = Color(0xFFF4FAFA);
@@ -89,6 +90,7 @@ class AppColors {
       ];
 }
 
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class AppTheme {
   static TextTheme _buildTextTheme(Color primary, Color muted) {
     return TextTheme(

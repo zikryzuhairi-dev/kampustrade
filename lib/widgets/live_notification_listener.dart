@@ -17,6 +17,7 @@ import '../providers/theme_provider.dart';
 /// are enabled in Settings), triggers both:
 /// 1. A native Android heads-up status-bar notification (sound + vibration)
 /// 2. A tappable in-app floating alert banner (works on both Android & Web)
+// AI-assisted: Google Antigravity, see AI Log #4
 class LiveNotificationListener extends StatefulWidget {
   final Widget child;
   final VoidCallback? onOpenOffersTab;

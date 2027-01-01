@@ -9,6 +9,7 @@ import '../models/listing_model.dart';
 import '../providers/auth_provider.dart';
 import '../providers/listing_provider.dart';
 
+// AI-assisted: Google Antigravity, see AI Log #6
 Future<void> showBoostAdSheet(BuildContext context, ListingModel listing) async {
   await showModalBottomSheet<void>(
     context: context,

@@ -9,6 +9,7 @@ const double kDesktopBreakpoint = 900.0;
 const double kDesktopMaxContentWidth = 1280.0;
 
 /// Sticky 72px Desktop Web Top Navigation Bar matching Stitch DesktopHome.html.
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class DesktopTopNavBar extends StatelessWidget implements PreferredSizeWidget {
   final int selectedIndex;
   final ValueChanged<int> onTabSelected;

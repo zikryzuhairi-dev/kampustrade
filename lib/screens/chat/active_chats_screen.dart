@@ -7,7 +7,7 @@ import '../../models/chat_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/chat_provider.dart';
 import '../../widgets/listing_card.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 class ActiveChatsScreen extends StatelessWidget {
   const ActiveChatsScreen({super.key});

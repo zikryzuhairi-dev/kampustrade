@@ -45,6 +45,7 @@ class AuthProvider with ChangeNotifier {
     return _currentUser?.blockedUserIds.contains(uid) ?? false;
   }
 
+  // AI-assisted: Gemini & Google Antigravity, see AI Log #3 & #6
   Future<void> initAuth() async {
     final user = _auth.currentUser;
     if (user == null) {
@@ -235,6 +236,7 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #6
   Future<bool> reloadEmailVerificationStatus() async {
     final user = _auth.currentUser;
     if (user == null) return false;
@@ -339,6 +341,7 @@ class AuthProvider with ChangeNotifier {
     );
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #6
   Future<void> blockUser(String targetUid) async {
     final uid = currentUid;
     if (uid == null || targetUid.isEmpty || targetUid == uid) return;

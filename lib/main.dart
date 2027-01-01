@@ -29,6 +29,7 @@ import 'screens/settings/settings_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // AI-assisted: Gemini, see AI Log #3
   if (kIsWeb) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(

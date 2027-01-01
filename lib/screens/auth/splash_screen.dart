@@ -20,6 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _checkSession();
   }
 
+  // AI-assisted: Gemini, see AI Log #3
   Future<void> _checkSession() async {
     await Future.delayed(const Duration(milliseconds: 1400));
     if (!mounted) return;

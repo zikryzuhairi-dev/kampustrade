@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 /// - On Android: displays native system heads-up notifications with sound & vibration.
 /// - On Web & tests: safely no-ops native plugin calls while the in-app
 ///   floating notification banner displays live chat and offer alerts.
+// AI-assisted: Google Antigravity, see AI Log #4
 class NotificationService {
   NotificationService._();
 

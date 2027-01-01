@@ -12,6 +12,7 @@ class SafetyProvider with ChangeNotifier {
   /// Submits a scam or safety report. When reporting a listing, increments
   /// `reportCount` once per student so listings flagged by 3+ distinct
   /// students are automatically hidden from public feeds.
+  // AI-assisted: Google Antigravity, see AI Log #6
   Future<void> submitReport({
     required String reporterId,
     required String reporterName,
@@ -77,6 +78,7 @@ class SafetyProvider with ChangeNotifier {
 
   /// Submits a verified 1-5 star trade review after a Completed meetup trade.
   /// Both buyer and seller can rate each other once per offer.
+  // AI-assisted: Google Antigravity, see AI Log #6
   Future<void> submitTradeReview({
     required OfferModel offer,
     required String reviewerId,

@@ -13,7 +13,7 @@ import '../../providers/listing_provider.dart';
 import '../../widgets/listing_card.dart';
 import '../../widgets/make_offer_sheet.dart';
 import '../../widgets/safety_widgets.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 class ChatScreen extends StatefulWidget {
   final ChatRoomModel chatRoom;
@@ -71,6 +71,7 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
+  // AI-assisted: Google Antigravity, see AI Log #4 & #6
   Future<void> _sendMessage() async {
     final text = _messageController.text.trim();
     if (text.isEmpty) return;
@@ -368,6 +369,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         final msg = messages[index];
                         final isMe = msg.senderId == myUid;
                         final timeStr = DateFormat('h:mm a').format(msg.sentAt);
+                        // AI-assisted: Google Antigravity, see AI Log #6
                         final scamAlert = ScamShield.analyzeMessage(msg.text);
 
                         return Padding(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 
 /// Crisp 40x40 bordered square AppBar icon button matching the Stitch screens.
+// AI-assisted: Google Stitch & Google Antigravity, see AI Log #5
 class StitchAppBarButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;

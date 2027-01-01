@@ -157,6 +157,7 @@ class ListingProvider with ChangeNotifier {
 
   /// Records a DuitNow QR / e-Wallet receipt transaction and activates
   /// a 7-day Featured Ad boost on the listing atomically.
+  // AI-assisted: Google Antigravity, see AI Log #4
   Future<void> boostListingWithReceipt({
     required ListingModel listing,
     required String sellerId,

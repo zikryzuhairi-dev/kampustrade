@@ -6,7 +6,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/listing_provider.dart';
 import '../../widgets/desktop_top_nav_bar.dart';
 import '../../widgets/listing_card.dart';
-import '../../widgets/stitch_app_bar_button.dart';
+import '../../widgets/custom_app_bar_button.dart';
 
 class SavedItemsScreen extends StatelessWidget {
   const SavedItemsScreen({super.key});

@@ -158,6 +158,7 @@ class _EmailVerificationBannerState extends State<EmailVerificationBanner> {
 
 /// Checks if the signed-in student's email is verified before allowing
 /// posting, chatting, or making offers. Prompts with Resend/Refresh if not.
+// AI-assisted: Google Antigravity, see AI Log #6
 Future<bool> ensureEmailVerifiedOrPrompt(
   BuildContext context, {
   String actionLabel = 'continue',
@@ -345,6 +346,7 @@ class TrustRatingRow extends StatelessWidget {
 }
 
 /// Modal bottom sheet to report a suspicious listing or user and optionally block them.
+// AI-assisted: Google Antigravity, see AI Log #6
 Future<void> showReportScamSheet({
   required BuildContext context,
   required String targetType, // 'listing' or 'user'
@@ -549,6 +551,7 @@ class _ReportScamFormState extends State<_ReportScamForm> {
 
 /// Dialog allowing the seller to enter the buyer's 4-digit Meetup PIN to
 /// verify a safe-zone handover and complete the trade.
+// AI-assisted: Google Antigravity, see AI Log #6
 Future<void> showConfirmHandoverDialog(
   BuildContext context,
   OfferModel offer,
@@ -648,6 +651,7 @@ Future<void> showConfirmHandoverDialog(
 }
 
 /// Interactive 1-5 star rating sheet for mutual post-trade student reviews.
+// AI-assisted: Google Antigravity, see AI Log #6
 Future<void> showRateTradeSheet({
   required BuildContext context,
   required OfferModel offer,

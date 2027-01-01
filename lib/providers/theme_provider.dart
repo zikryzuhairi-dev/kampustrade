@@ -12,6 +12,7 @@ class ThemeProvider with ChangeNotifier {
   bool get isDarkMode => _themeMode == ThemeMode.dark;
   bool get pushNotificationsEnabled => _pushNotificationsEnabled;
 
+  // AI-assisted: Google Antigravity, see AI Log #4
   Future<void> loadPreferences() async {
     try {
       final prefs = await SharedPreferences.getInstance();
